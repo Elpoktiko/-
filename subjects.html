@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Предмети — НМТ України</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body><header><nav><a href="index.html">Головна</a><a href="subjects.html" aria-current="page">Предмети</a><a href="registration.html">Реєстрація</a><a href="changes.html">НМТ-2027</a><a href="prepare.html">Підготовка</a></nav></header>
+<main><h1>Предмети НМТ</h1>
+<p>За моделлю 2026 року складають три обов’язкові предмети та один на вибір.</p>
+<h2>Що перевіряють</h2>
+<details><summary>Українська мова</summary>Орфографія, лексика, синтаксис, робота з текстом.</details><details><summary>Математика</summary>Числа, вирази, рівняння, функції, геометрія, ймовірність.</details><details><summary>Історія України</summary>Події, постаті, карти, історичні джерела, причини та наслідки.</details><details><summary>Предмет на вибір</summary>Залежить від обраного предмета. Завдання різних типів: вибір відповіді, відповідність, коротка відповідь.</details>
+<h2>Оберіть четвертий предмет</h2>
+<div class="opts" id="opts"></div>
+<output id="out" aria-live="polite">Позначте предмет, щоб побачити свій набір.</output>
+<p>Перед вибором перевірте, які предмети враховує ваша спеціальність і з якими коефіцієнтами.</p>
+<p>Далі: <a href="registration.html">як зареєструватися</a>.</p></main>
+<footer>Неофіційний інформаційний сайт. Актуальні умови дивіться на <a href="https://testportal.gov.ua" target="_blank" rel="noopener">сайті УЦОЯО</a> та <a href="https://mon.gov.ua" target="_blank" rel="noopener">МОН</a>.</footer>
+<script>
+const box=document.getElementById('opts'),out=document.getElementById('out');
+['Українська література','Англійська мова','Німецька мова','Французька мова','Іспанська мова','Біологія','Географія','Фізика','Хімія'].forEach(s=>{
+const l=document.createElement('label'),i=document.createElement('input');
+i.type='radio';i.name='s';
+i.onchange=()=>out.textContent='Ваш набір: українська мова, математика, історія України, '+(s.endsWith('мова')?s[0].toLowerCase()+s.slice(1):s.toLowerCase())+'.';
+l.append(i,s);box.append(l);
+});
+</script></body></html>
